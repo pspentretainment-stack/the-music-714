@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07040d">
+  <meta name="description" content="Website oficial de THE MUSIC 714, produtor musical. Descobre o som, as produções e os contactos para bookings e management.">
+  <meta property="og:title" content="THE MUSIC 714 | Official Website">
+  <meta property="og:description" content="Produtor musical. Beats, atmosfera e identidade.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="Logótipo musical roxo e laranja 714.png">
+  <title>THE MUSIC 714 | Official Website</title>
+  <link rel="icon" href="Logótipo musical roxo e laranja 714.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07040d;
+      --panel: #0f0819;
+      --purple: #a63df2;
+      --purple-deep: #4b1590;
+      --orange: #ff6a13;
+      --text: #f6f2fb;
+      --muted: #9d94ad;
+      --line: rgba(255,255,255,.12);
+      --grad: linear-gradient(100deg, var(--orange), var(--purple));
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; }
+    .container { width: min(1160px, 90%); margin: 0 auto; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+    /* HEADER */
+    header { position: absolute; inset: 0 0 auto; z-index: 20; padding: 20px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .brand img { display: block; height: 58px; width: auto; filter: drop-shadow(0 4px 14px rgba(166,61,242,.5)); }
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: rgba(255,255,255,.85); font-size: 12px; letter-spacing: .6px; transition: color .25s; }
+    .nav-links a:hover { color: var(--orange); }
+    .language {
+      border: 1px solid rgba(255,255,255,.4); color: #fff; background: rgba(0,0,0,.25);
+      padding: 8px 13px; border-radius: 30px; cursor: pointer; font-size: 11px; letter-spacing: 1px;
+      transition: background .25s, color .25s;
+    }
+    .language:hover { background: var(--orange); border-color: var(--orange); color: #120a1c; }
+
+    /* HERO */
+    .hero {
+      min-height: 100svh; position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(circle at 12% 25%, rgba(166,61,242,.3), transparent 45%),
+        radial-gradient(circle at 70% 100%, rgba(255,106,19,.2), transparent 42%),
+        var(--bg);
+    }
+    .hero-photo {
+      position: absolute; z-index: -1; right: 0; top: 0; width: 58%; height: 100%;
+      object-fit: cover; object-position: 50% 18%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 40%);
+    }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; z-index: -1; background: linear-gradient(0deg, var(--bg), transparent); }
+    .hero-content { max-width: 620px; padding: 110px 0 40px; animation: fadeUp .9s ease both; }
+    .hero-kicker, .section-label { color: var(--orange); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 4px; }
+    .hero-logo { margin: 18px 0 8px; }
+    .hero-logo img { display: block; width: min(430px, 80vw); height: auto; filter: drop-shadow(0 18px 40px rgba(166,61,242,.45)); }
+    .hero-subtitle { color: rgba(255,255,255,.78); font-size: 12px; text-transform: uppercase; letter-spacing: 3px; margin-top: 10px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .primary-button, .secondary-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 49px; padding: 14px 24px;
+      border-radius: 40px; font-size: 11px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase;
+      transition: transform .25s, background .25s, border-color .25s, box-shadow .25s;
+    }
+    .primary-button { background: var(--orange); color: #120a1c; border: 1px solid var(--orange); }
+    .primary-button:hover { background: #ff8a3d; border-color: #ff8a3d; transform: translateY(-3px); box-shadow: 0 14px 34px -12px rgba(255,106,19,.7); }
+    .secondary-button { border: 1px solid rgba(255,255,255,.45); color: #fff; background: rgba(0,0,0,.25); }
+    .secondary-button:hover { border-color: var(--purple); background: rgba(166,61,242,.18); transform: translateY(-3px); }
+    .scroll-note { position: absolute; bottom: 30px; left: 5%; color: rgba(255,255,255,.55); font-size: 9px; letter-spacing: 3px; text-transform: uppercase; }
+    .hero-index { position: absolute; right: 5%; bottom: 30px; color: rgba(255,255,255,.65); font-size: 10px; letter-spacing: 2px; }
+
+    /* SECTIONS */
+    section { padding: 110px 0; }
+    .section-label { margin-bottom: 18px; }
+    .section-title { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(42px, 7vw, 78px); line-height: 1; letter-spacing: .01em; margin-bottom: 26px; }
+    .section-title span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* ABOUT */
+    .about { background: linear-gradient(180deg, var(--bg), #0c0614); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 80px; }
+    .about-text p { color: var(--muted); line-height: 2; font-size: 14px; margin-bottom: 17px; }
+    .artist-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
+    .artist-meta span { border: 1px solid rgba(166,61,242,.5); padding: 9px 13px; border-radius: 30px; color: #e7d9fb; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+
+    .about-gallery { position: relative; min-width: 0; padding-bottom: 18px; }
+    .gallery-frame { overflow: hidden; background: #140a22; box-shadow: 16px 16px 0 var(--purple-deep), 0 30px 70px -20px rgba(166,61,242,.4); }
+    .gallery-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-slide { flex: 0 0 100%; min-width: 100%; aspect-ratio: 4 / 5; overflow: hidden; scroll-snap-align: center; }
+    .gallery-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+    .gallery-slide:hover img { transform: scale(1.035); }
+    .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; }
+    .gallery-arrows { display: flex; gap: 9px; }
+    .gallery-arrow { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; font-size: 21px; transition: .25s; }
+    .gallery-arrow:hover { background: var(--orange); border-color: var(--orange); color: #120a1c; transform: translateY(-2px); }
+    .gallery-dots { display: flex; align-items: center; gap: 7px; }
+    .gallery-dot { width: 7px; height: 7px; border: 0; border-radius: 20px; background: rgba(255,255,255,.25); cursor: pointer; transition: width .25s, background .25s; }
+    .gallery-dot.active { width: 22px; background: var(--orange); }
+    .gallery-count { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+
+    /* MUSIC */
+    .music { position: relative; overflow: hidden; background: #0c0614; }
+    .music::before { content: ""; position: absolute; width: 640px; height: 640px; top: -260px; right: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(166,61,242,.3), transparent 68%); pointer-events: none; }
+    .music::after { content: ""; position: absolute; width: 520px; height: 520px; bottom: -260px; left: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(255,106,19,.18), transparent 68%); pointer-events: none; }
+    .music .container { position: relative; z-index: 1; }
+    .music-intro { max-width: 610px; color: var(--muted); line-height: 1.85; font-size: 13px; margin-bottom: 42px; }
+    .release-card {
+      display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 48px; align-items: center; padding: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(75,21,144,.6), rgba(166,61,242,.16) 55%, rgba(255,106,19,.12));
+      border: 1px solid rgba(166,61,242,.4);
+      box-shadow: 0 22px 75px rgba(0,0,0,.4), inset 0 0 55px rgba(166,61,242,.12);
+    }
+    .release-cover { aspect-ratio: 1; display: grid; place-items: center; padding: 8%; border-radius: 8px; border: 1px solid var(--line); background: radial-gradient(circle, rgba(166,61,242,.35), transparent 70%), #0a0612; }
+    .release-cover img { width: 100%; height: auto; filter: drop-shadow(0 14px 30px rgba(0,0,0,.6)); }
+    .release-tag { color: var(--orange); text-transform: uppercase; letter-spacing: 3px; font-size: 9px; font-weight: 800; margin-bottom: 15px; }
+    .release-info h3 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(38px, 5vw, 60px); line-height: 1; margin-bottom: 16px; }
+    .release-description { color: rgba(255,255,255,.75); font-size: 13px; line-height: 1.85; max-width: 500px; margin-bottom: 28px; }
+    .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .platform-button { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.25); border-radius: 6px; color: #fff; font-size: 12px; font-weight: 700; transition: .25s; }
+    a.platform-button:hover { background: rgba(255,106,19,.15); border-color: var(--orange); transform: translateY(-2px); }
+    .platform-button svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; }
+    .platform-button.wide { grid-column: 1 / -1; }
+    .platform-button.off { border-style: dashed; color: var(--muted); cursor: default; }
+    .platform-button em { margin-left: auto; font-style: normal; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); }
+
+    /* CONTACT */
+    .contact { position: relative; overflow: hidden; background: var(--bg); }
+    .contact::before { content: ""; position: absolute; width: 460px; height: 460px; top: -220px; left: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(255,106,19,.16), transparent 68%); }
+    .contact-heading { position: relative; max-width: 720px; margin-bottom: 52px; }
+    .contact-heading p { max-width: 570px; color: var(--muted); line-height: 1.9; font-size: 14px; }
+    .management-card { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 45px; background: var(--panel); padding: 45px; border: 1px solid rgba(166,61,242,.3); border-radius: 8px; box-shadow: 0 20px 65px rgba(0,0,0,.4); }
+    .management-main { display: flex; flex-direction: column; justify-content: center; }
+    .management-label { color: var(--orange); font-size: 9px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; }
+    .management-main h3 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin-bottom: 12px; }
+    .management-main p { color: var(--muted); line-height: 1.8; font-size: 13px; max-width: 420px; }
+    .contact-action { margin-top: 30px; }
+    .contact-note { display: block; margin-top: 12px; color: var(--muted); font-size: 10px; }
+    .management-details { border-left: 1px solid var(--line); padding-left: 42px; display: flex; flex-direction: column; justify-content: center; gap: 23px; }
+    .detail-item small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; font-size: 9px; font-weight: 800; margin-bottom: 7px; }
+    .detail-item strong { font-size: 17px; font-weight: 700; }
+    .detail-item a { transition: color .2s; }
+    .detail-item a:hover { color: var(--orange); }
+
+    /* FOOTER */
+    footer { background: #040208; padding: 38px 0; border-top: 1px solid var(--line); }
+    .footer-content { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-logo img { display: block; height: 54px; width: auto; }
+    .footer-text { color: #8b82a0; font-size: 10px; line-height: 1.9; text-align: right; }
+    .footer-text a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
+
+    @media (max-width: 850px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .release-card { grid-template-columns: minmax(200px, 300px) 1fr; gap: 30px; padding: 26px; }
+      .management-card { grid-template-columns: 1fr; padding: 35px; gap: 30px; }
+      .management-details { border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 0; }
+    }
+    @media (max-width: 700px) {
+      .container { width: 88%; }
+      header { padding: 14px 0; }
+      .brand img { height: 44px; }
+      .nav-right { gap: 12px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .language { padding: 6px 9px; font-size: 10px; }
+      .hero { min-height: 92svh; }
+      .hero-photo { width: 100%; opacity: .42; -webkit-mask-image: none; mask-image: none; }
+      .hero-content { padding-top: 110px; }
+      .hero-subtitle { max-width: 280px; line-height: 1.8; font-size: 9px; letter-spacing: 2px; }
+      .primary-button, .secondary-button { min-height: 45px; padding: 12px 17px; font-size: 9px; }
+      .scroll-note, .hero-index { bottom: 22px; font-size: 8px; }
+      section { padding: 78px 0; }
+      .gallery-frame { box-shadow: 9px 9px 0 var(--purple-deep); }
+      .release-card { grid-template-columns: 1fr; padding: 19px; gap: 27px; }
+      .release-cover { max-width: 320px; margin: 0 auto; width: 100%; }
+      .platforms { grid-template-columns: 1fr; }
+      .platform-button.wide { grid-column: auto; }
+      .management-card { padding: 25px; }
+      .footer-content { flex-direction: column; align-items: flex-start; }
+      .footer-text { text-align: left; }
+    }
+    @media (max-width: 480px) { .nav-links a:nth-child(2) { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal-on-scroll { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="THE MUSIC 714"><img src="Logótipo musical roxo e laranja 714.png" alt="THE MUSIC 714"></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
+          <a href="#gallery" data-pt="Galeria" data-en="Gallery">Galeria</a>
+          <a href="#music" data-pt="Música" data-en="Music">Música</a>
+          <a href="#contact" data-pt="Contactos" data-en="Contact">Contactos</a>
+        </nav>
+        <button class="language" id="languageButton" type="button" aria-label="Change language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <img class="hero-photo" src="Retrato urbano com luz púrpura.png" alt="THE MUSIC 714 com boné e óculos de sol sob luz púrpura">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-kicker" data-pt="Produtor musical" data-en="Music producer">Produtor musical</div>
+          <h1 class="hero-logo"><img src="Logótipo musical roxo e laranja 714.png" alt="THE MUSIC 714"></h1>
+          <p class="hero-subtitle" data-pt="Beats · Atmosfera · Identidade" data-en="Beats · Atmosphere · Identity">Beats · Atmosfera · Identidade</p>
+          <div class="hero-actions">
+            <a href="#music" class="primary-button"><span data-pt="OUVIR" data-en="LISTEN">OUVIR</span><span aria-hidden="true">↗</span></a>
+            <a href="#about" class="secondary-button"><span data-pt="DESCOBRIR O PRODUTOR" data-en="DISCOVER THE PRODUCER">DESCOBRIR O PRODUTOR</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-note" data-pt="DESLIZA PARA DESCOBRIR ↓" data-en="SCROLL TO DISCOVER ↓">DESLIZA PARA DESCOBRIR ↓</div>
+      <div class="hero-index">01 / THE MUSIC 714</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <div class="section-label" data-pt="O produtor" data-en="The producer">O produtor</div>
+          <h2 class="section-title"><span data-pt="Som com" data-en="Sound with">Som com</span><br><span data-pt="identidade." data-en="identity.">identidade.</span></h2>
+          <!-- Edita aqui a biografia -->
+          <div id="bioPT">
+            <p>THE MUSIC 714 é produtor musical e a mente por trás de um som feito de atmosfera, ritmo e identidade. Cada beat é construído para dar espaço a quem canta e personalidade a cada projeto.</p>
+            <p>Entre o urbano e o melódico, a sua produção procura criar ambientes onde a música se sente tanto quanto se ouve.</p>
+          </div>
+          <div id="bioEN" hidden>
+            <p>THE MUSIC 714 is a music producer and the mind behind a sound built on atmosphere, rhythm and identity. Every beat is crafted to give space to the voice and personality to each project.</p>
+            <p>Between urban and melodic, his production aims to create worlds where music is felt as much as it is heard.</p>
+          </div>
+          <div class="artist-meta">
+            <span data-pt="Produtor musical" data-en="Music producer">Produtor musical</span>
+            <span>Beats</span>
+            <span>PSP Entertainment</span>
+          </div>
+        </div>
+
+        <!-- GALERIA: os nomes dos ficheiros têm de ser iguais aos do GitHub -->
+        <div class="about-gallery reveal-on-scroll" id="gallery" aria-label="Galeria de fotografias de THE MUSIC 714">
+          <div class="gallery-frame">
+            <div class="gallery-track" id="artistGallery">
+              <div class="gallery-slide">
+                <img src="Retrato urbano com luz púrpura.png" alt="THE MUSIC 714 — retrato urbano com luz púrpura" style="object-position:50% 22%" loading="eager">
+              </div>
+              <div class="gallery-slide">
+                <img src="Retrato Neon com Anel Esmeralda.png" alt="THE MUSIC 714 — retrato neon com anel esmeralda" style="object-position:50% 50%" loading="lazy">
+              </div>
+              <div class="gallery-slide">
+                <img src="Retrato noturno no parque com luz púrpura.png" alt="THE MUSIC 714 — retrato noturno no parque" style="object-position:50% 40%" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-controls">
+            <div class="gallery-arrows">
+              <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Fotografia anterior">‹</button>
+              <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Fotografia seguinte">›</button>
+            </div>
+            <div class="gallery-dots" id="galleryDots" aria-label="Selecionar fotografia">
+              <button class="gallery-dot active" type="button" aria-label="Fotografia 1" data-slide="0"></button>
+              <button class="gallery-dot" type="button" aria-label="Fotografia 2" data-slide="1"></button>
+              <button class="gallery-dot" type="button" aria-label="Fotografia 3" data-slide="2"></button>
+            </div>
+            <div class="gallery-count" id="galleryCount" aria-live="polite">01 / 03</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="music" id="music">
+      <div class="container">
+        <div class="section-label" data-pt="Música" data-en="Music">Música</div>
+        <h2 class="section-title"><span data-pt="Ouve o" data-en="Hear the">Ouve o</span><br><span data-pt="som." data-en="sound.">som.</span></h2>
+        <p class="music-intro" data-pt="Entra no universo de THE MUSIC 714 e ouve as produções nas plataformas digitais." data-en="Step into the world of THE MUSIC 714 and listen to the productions on digital platforms.">Entra no universo de THE MUSIC 714 e ouve as produções nas plataformas digitais.</p>
+
+        <div class="release-card">
+          <div class="release-cover">
+            <img src="Logótipo musical roxo e laranja 714.png" alt="Logótipo THE MUSIC 714" loading="lazy">
+          </div>
+          <div class="release-info">
+            <div class="release-tag" data-pt="Em destaque" data-en="Featured">Em destaque</div>
+            <h3>THE MUSIC<br>714</h3>
+            <div class="release-description" data-pt="Escolhe a tua plataforma e entra no som de THE MUSIC 714." data-en="Choose your platform and dive into the sound of THE MUSIC 714.">Escolhe a tua plataforma e entra no som de THE MUSIC 714.</div>
+            <div class="platforms" id="platforms"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKINGS & MANAGEMENT -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-heading">
+          <div class="section-label" data-pt="Contactos oficiais" data-en="Official contacts">Contactos oficiais</div>
+          <h2 class="section-title">Bookings &<br><span>Management.</span></h2>
+          <p data-pt="Para produções, parcerias, eventos e outras propostas profissionais relacionadas com THE MUSIC 714, contacta diretamente a equipa de agenciamento." data-en="For productions, partnerships, events and other professional enquiries regarding THE MUSIC 714, please contact the management team directly.">Para produções, parcerias, eventos e outras propostas profissionais relacionadas com THE MUSIC 714, contacta diretamente a equipa de agenciamento.</p>
+        </div>
+
+        <div class="management-card">
+          <div class="management-main">
+            <div class="management-label" data-pt="Agenciamento oficial" data-en="Official management">Agenciamento oficial</div>
+            <h3>THE MUSIC 714<br>Management</h3>
+            <p data-pt="Para pedidos de marcação e oportunidades profissionais, entra em contacto com a equipa oficial." data-en="For booking requests and professional opportunities, contact the official management team.">Para pedidos de marcação e oportunidades profissionais, entra em contacto com a equipa oficial.</p>
+            <div class="contact-action">
+              <a class="primary-button" href="https://wa.me/351929347034?text=Ol%C3%A1%2C%20gostaria%20de%20contactar%20o%20produtor%20THE%20MUSIC%20714." target="_blank" rel="noopener noreferrer">
+                <span data-pt="CONTACTAR PARA MARCAÇÕES" data-en="CONTACT FOR BOOKINGS">CONTACTAR PARA MARCAÇÕES</span><span aria-hidden="true">↗</span>
+              </a>
+              <span class="contact-note" data-pt="Contacto profissional via WhatsApp" data-en="Professional contact via WhatsApp">Contacto profissional via WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="management-details">
+            <div class="detail-item">
+              <small data-pt="Agência & Management" data-en="Agency & Management">Agência & Management</small>
+              <strong>PSP Entertainment</strong>
+            </div>
+            <div class="detail-item">
+              <small data-pt="Agente responsável" data-en="Agent in charge">Agente responsável</small>
+              <strong>Paulo Ricardo</strong>
+            </div>
+            <div class="detail-item">
+              <small data-pt="Contacto profissional" data-en="Professional contact">Contacto profissional</small>
+              <strong><a href="https://wa.me/351929347034" target="_blank" rel="noopener noreferrer">+351 929 347 034</a></strong>
+            </div>
+            <div class="detail-item">
+              <small>Website</small>
+              <strong><a href="https://pspentertainment.online" target="_blank" rel="noopener noreferrer">pspentertainment.online ↗</a></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-logo"><img src="Logótipo musical roxo e laranja 714.png" alt="THE MUSIC 714"></div>
+      <div class="footer-text">
+        © <span id="currentYear">2026</span> THE MUSIC 714 / PSP ENTERTAINMENT. All rights reserved.<br>
+        Management by <a href="https://pspentertainment.online" target="_blank" rel="noopener noreferrer">PSP Entertainment</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Plataformas =====
+       Cola o link em "url" e o botão fica ativo sozinho.
+       Enquanto estiver vazio, aparece "Brevemente". */
+    const PLATFORMS = [
+      { name: "Spotify",     url: "", icon: "M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.49 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.47c4.58-1.04 8.51-.59 11.66 1.35.35.21.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.57-11.97-1.41a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.61.44.27.58.85.31 1.29zm.13-3.4c-3.87-2.3-10.27-2.51-13.98-1.39a1.13 1.13 0 1 1-.65-2.16c4.26-1.29 11.34-1.04 15.81 1.61a1.13 1.13 0 0 1-1.18 1.94z" },
+      { name: "YouTube",     url: "", icon: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" },
+      { name: "Apple Music", url: "https://music.apple.com/pt/artist/themusic714/1618075790", icon: "M16.37 1.4c.05 1.13-.4 2.24-1.09 3.08-.74.9-1.95 1.6-3.12 1.51-.15-1.1.43-2.28 1.12-3.07.76-.87 2.08-1.5 3.09-1.52zM20.9 17.1c-.5 1.12-.74 1.62-1.39 2.61-.9 1.38-2.17 3.1-3.74 3.12-1.4.02-1.76-.92-3.66-.91-1.9.01-2.3.94-3.7.92-1.57-.02-2.77-1.57-3.67-2.95-2.5-3.83-2.76-8.32-1.22-10.71 1.1-1.7 2.84-2.69 4.48-2.69 1.67 0 2.72.93 4.1.93 1.34 0 2.16-.93 4.09-.93 1.46 0 3.01.8 4.11 2.18-3.61 1.98-3.02 7.13.6 8.43z" },
+      { name: "Instagram",   url: "", wide: true, icon: "M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm5 2.5A5.5 5.5 0 1 0 12 17.5 5.5 5.5 0 0 0 12 6.5zm0 2A3.5 3.5 0 1 1 12 15.5 3.5 3.5 0 0 1 12 8.5zM17.75 5.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z" }
+    ];
+
+    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+    document.getElementById('platforms').innerHTML = PLATFORMS.map(p => {
+      const svg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.icon}"/></svg>`;
+      const cls = 'platform-button' + (p.wide ? ' wide' : '');
+      return p.url
+        ? `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="THE MUSIC 714 no ${esc(p.name)}">${svg}${esc(p.name)}</a>`
+        : `<span class="${cls} off">${svg}${esc(p.name)}<em data-pt="Brevemente" data-en="Coming soon">Brevemente</em></span>`;
+    }).join('');
+
+    // Galeria horizontal
+    const gallery = document.getElementById('artistGallery');
+    const galleryCount = document.getElementById('galleryCount');
+    const galleryDots = [...document.querySelectorAll('.gallery-dot')];
+    const gallerySlides = [...gallery.querySelectorAll('.gallery-slide')];
+    let activeSlide = 0, galleryScrollTimer;
+
+    function updateGalleryControls() {
+      galleryCount.textContent = String(activeSlide + 1).padStart(2, '0') + ' / ' + String(gallerySlides.length).padStart(2, '0');
+      galleryDots.forEach((dot, i) => dot.classList.toggle('active', i === activeSlide));
+    }
+    function goToSlide(index) {
+      activeSlide = (index + gallerySlides.length) % gallerySlides.length;
+      gallery.scrollTo({ left: gallerySlides[activeSlide].offsetLeft, behavior: 'smooth' });
+      updateGalleryControls();
+    }
+    document.getElementById('galleryPrev').addEventListener('click', () => goToSlide(activeSlide - 1));
+    document.getElementById('galleryNext').addEventListener('click', () => goToSlide(activeSlide + 1));
+    galleryDots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide))));
+    gallery.addEventListener('scroll', () => {
+      clearTimeout(galleryScrollTimer);
+      galleryScrollTimer = setTimeout(() => {
+        const w = gallery.clientWidth || 1;
+        activeSlide = Math.max(0, Math.min(gallerySlides.length - 1, Math.round(gallery.scrollLeft / w)));
+        updateGalleryControls();
+      }, 70);
+    }, { passive: true });
+
+    // Animação ao entrar no ecrã
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Idioma PT / EN
+    const languageButton = document.getElementById('languageButton');
+    let currentLanguage = 'pt';
+    languageButton.addEventListener('click', () => {
+      currentLanguage = currentLanguage === 'pt' ? 'en' : 'pt';
+      document.documentElement.lang = currentLanguage;
+      languageButton.textContent = currentLanguage === 'pt' ? 'EN' : 'PT';
+      document.querySelectorAll('[data-pt][data-en]').forEach(el => { el.textContent = el.dataset[currentLanguage]; });
+      document.getElementById('bioPT').hidden = currentLanguage !== 'pt';
+      document.getElementById('bioEN').hidden = currentLanguage !== 'en';
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
